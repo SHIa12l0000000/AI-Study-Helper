@@ -1,38 +1,155 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>AI Study Helper</title>
-    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #34495e;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 14px;
+        }
+
+        select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .output {
+            margin-top: 20px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>AI Study Helper</h1>
-    <p class="subtitle">Your Gemini 3 Personal Tutor</p>
+    <h1>AI Study Helper 📚</h1>
+    <p style="text-align:center;">Your Gemini 3 Personal Tutor</p>
 
-    <textarea id="text" placeholder="Paste your study notes here..."></textarea>
+    <textarea id="topic" placeholder="Enter a topic or question (e.g. What is Python?)"></textarea>
 
-    <input type="file" id="image">
+    <input type="file">
 
-    <div class="row">
-        <select id="mode">
-            <option value="explain">Explain</option>
-            <option value="summary">Summary</option>
-            <option value="quiz">Quiz</option>
-        </select>
+    <select id="mode">
+        <option value="explain">Explain</option>
+        <option value="quiz">Real-Time Quiz</option>
+    </select>
 
-        <select id="level">
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-        </select>
-    </div>
+    <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+    </select>
 
     <button onclick="generate()">Start Learning Session</button>
 
-    <div id="output"></div>
+    <h3>AI Response</h3>
+    <div class="output" id="output">
+        Your AI response will appear here.
+    </div>
 </div>
 
-<script src="/static/script.js"></script>
+<footer>
+    Demo UI • Backend powered by Gemini 3 (Flask version)
+</footer>
+
+<script>
+function generate() {
+    const topic = document.getElementById("topic").value;
+    const mode = document.getElementById("mode").value;
+    const level = document.getElementById("level").value;
+
+    let response = "";
+
+    if (mode === "quiz") {
+        response =
+`Question:
+What is Python?
+
+A) A snake species
+B) A programming language
+C) A database
+D) A web browser
+
+Correct Answer: B
+
+Explanation:
+Python is a programming language used for web development, AI, data science, and automation.`;
+    } else {
+        response =
+`Python is a programming language that lets humans give instructions to computers.
+
+It is beginner-friendly because it uses simple English-like words.
+Python is used in AI, websites, automation, and data analysis.
+
+Difficulty level: ${level}`;
+    }
+
+    document.getElementById("output").textContent = response;
+}
+</script>
+
 </body>
 </html>
