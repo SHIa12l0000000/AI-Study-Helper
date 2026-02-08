@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Study Helper</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Study Helper</h1>
+    <p class="subtitle">Your Gemini 3 Personal Tutor</p>
+
+    <textarea id="text" placeholder="Paste your study notes here..."></textarea>
+
+    <input type="file" id="image">
+
+    <div class="row">
+        <select id="mode">
+            <option value="explain">Explain</option>
+            <option value="summary">Summary</option>
+            <option value="quiz">Quiz</option>
+        </select>
+
+        <select id="level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+    </div>
+
+    <button onclick="generate()">Start Learning Session</button>
+
+    <div id="output"></div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
